@@ -1,4 +1,4 @@
-# Beschreibung
+## Beschreibung
 
 An der OST wurde EEROS als Framework für echtzeitfähige und sichere Regelungen
 entwickelt. Parallel nutzen wir ROS mit seinen vielfältigen Softwarebibliotheken und
@@ -7,7 +7,7 @@ Während der Entwicklung einer Regelung ist eine Simulationsumgebung enorm hilfr
 weil man auf keine Hardware angewiesen ist und zudem potenziell gefährliche Situatio-
 nen vorher erkennen kann.
 
-#Aufgaben
+## Aufgaben
 
 Eine bestehende Regelung für einen Motor soll wahlweise auf realer Hardware und in
 einer passenden Simulationsumgebung laufen gelassen werden können. Ein spezielles

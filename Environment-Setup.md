@@ -28,9 +28,9 @@ Having some more libraries installed in Ubuntu 22.04 LTS (libros-dev, libros1), 
 There is no ROS noetic repository available for newer versions of Ubuntu: http://packages.ros.org/ros/ubuntu/dists/
 The latest one is *focal* which is **Ubuntu 20.04 LTS**.
 
-### EEROS Demo
+### EEROS Demo: Hello World
 
-There is a `helloworld` (example given in EEROS)[https://wiki.eeros.org/getting_started/write_app/use_on_host] which should be tried after the installation. This is not working as expected due to two problems:
+There is a `helloworld` [example given in EEROS](https://wiki.eeros.org/getting_started/write_app/use_on_host) which should be tried after the installation. This is not working as expected due to two problems:
 
 1. EEROS is not in the include- nor in the library path
 2. The Library libucl is needed but nowhere mentioned

@@ -173,7 +173,7 @@ find_package( sensor_msgs REQUIRED )
 include_directories( ${sensor_msgs_INCLUDE_DIRS} )
 ```
 
-And in the following source files the includes and namespaces have to be changed:
+And in the following source files the includes and namespaces have to be changed. This is also stated in the [Migration Guide from ROS 1 to ROS 2](http://docs.ros.org/en/rolling/The-ROS2-Project/Contributing/Migration-Guide.html):
 ```
 File: eeros/examples/ros/RosNodeTalker.cpp
 

@@ -86,7 +86,7 @@ First let's see if these are needed and check for the error `CMake Error at CMak
 ```
 ros2$ head -n 322 eeros/CMakeLists.txt | tail -n 3
 if (NOT roslib_FOUND AND USE_ROS)
-  message( FATAL_ERROR "ERROR: ROS should be used but could not be found. ROS may be not installed or setup.bash (for ROS) was not executed.")
+  message( FATAL_ERROR "ERROR: ROS should be used but could not be fogz sim empty.sdfund. ROS may be not installed or setup.bash (for ROS) was not executed.")
 endif (NOT roslib_FOUND AND USE_ROS)
 ```
 This error occurs because `roslib` was not found. The `roslib` is searched for on line 305 by `find_package( roslib QUIET )`. To solve this, `libroslib-dev` has to be installed. After this `/usr/lib/x86_64-linux-gnu/cmake/roslib/roslibConfig.cmake` is around and `find_package( roslib )` should work.
@@ -198,7 +198,37 @@ After this, the imports seems to be fixed but the types have changed which break
 
 
 
-### EEROS Demo: Hello World
+### Testing ROS 2 with Gazebo
+
+The documentation provided on [Gazebo - Docs: ROS2 Integration](https://gazebosim.org/docs/garden/ros2_integration) does not directly work due to there is no binary named `gz` but as seen on an other page, `ign gazebo sim` can be used alternatively.
+
+1. Run the ROS 2 Gazebo bridge _ros_gz_bridge_:
+```
+$ ros2 run ros_gz_bridge parameter_bridge /keyboard/keypress@std_msgs/msg/Int32@gz.msgs.Int32
+```
+
+2. Run Gazebo with an empty workspace:
+```
+$ ign gazebo sim empty.sdf
+```
+
+3. Run a ROS 2 Topic-Listener:
+```
+$ ros2 topic echo /keyboard/keypress
+```
+
+4. Add the _Key Publisher_ Plugin in Gazebo:
+  4.1. In the Menu on top right
+  4.2. Search for _Key Publisher_
+  4.3. Add the _Key Publisher_ Plugin by clicking onto it
+
+5. Check the Bridge
+  5.1. Press some keys in the Gazebo-Workspace
+  5.2. Check for data in the ROS 2 Topic-Listener terminal
+
+More tests can be found in the [Bridge communication between ROS and Gazebo](https://github.com/gazebosim/ros_gz/blob/ros2/ros_gz_bridge/README.md) readme.
+
+### Testing EEROS with ROS 2
 
 There is a `helloworld` [example given in EEROS](https://wiki.eeros.org/getting_started/write_app/use_on_host) which should be tried after the installation. This is not working as expected due to two problems:
 

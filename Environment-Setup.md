@@ -244,6 +244,8 @@ Starting ROS 2 with with an UDF (based on xacro): `ros2 run robot_state_publishe
 
 Second starting RVIZ 2 to see what happens in ROS 2 and the defined robot: `rviz2`. Set the _Fixed Frame_ to _World_. Add a *TF* and check the _Show Names_. Finally add a *Robot Model* and set the parameter _Description Topic_ to _/robot_description_.
 
+For testing without Gazebo, use `ros2 run joint_state_publisher_gui joint_state_publisher_gui` to move the joints.
+
 Next start up Gazebo: `ros2 launch gazebo_ros gazebo.launch.py`
 
 Finally add the Robot-Model from the ROS 2 topic /robot_description to the gazebo world: `ros2 run gazebo_ros spawn_entity.py -topic robot_description -entity my_robot`.

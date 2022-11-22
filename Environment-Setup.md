@@ -18,7 +18,7 @@ This is working quite well as soon as it comes to install **EEROS**: `find_packa
 There is no ROS noetic repository available for newer versions of Ubuntu: http://packages.ros.org/ros/ubuntu/dists/
 The latest one is *focal* which is **Ubuntu 20.04 LTS**. This Release is EOL in 2025 and Security-Updates up to 2030.
 
-*ROS 1 Noetic* is at themoment the latest LTS release from ROS with EOL of 2025.
+*ROS 1 Noetic* is at the moment the latest LTS release from ROS with EOL of 2025.
 
 ### Ubuntu 22.04 LTS
 
@@ -27,6 +27,13 @@ With the newest *ROS 2* version *(humble)*, it is not possible to install EEROS 
 
 There are packages in the [Upstream](https://wiki.ros.org/UpstreamPackages) which may be dangerous due to mixing up ROS 1 and ROS 2 packages.
 Therefore EEROS should be used with ROS 2.
+
+#### Install ROS 2 Humble
+
+* Follow the installation [ROS2-Installation wiki](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
+* Additionally install Joint-State Publisher GUI: ros-humble-joint-state-publisher-gui
+* Additionally install Gazebo: ros-humble-gazebo-ros-pkgs
+
 
 #### EEROS with ROS 2
 
@@ -42,7 +49,7 @@ use_ros=true
 ros_setup_script=/opt/ros/humble/setup.bash
 ```
 
-After the repositiries should be cloned with the command `./clone.sh` and built by running `./make.sh`.
+After the repositories should be cloned with the command `./clone.sh` and built by running `./make.sh`.
 
 This gives the following error:
 ```
@@ -227,6 +234,26 @@ $ ros2 topic echo /keyboard/keypress
   5.2. Check for data in the ROS 2 Topic-Listener terminal
 
 More tests can be found in the [Bridge communication between ROS and Gazebo](https://github.com/gazebosim/ros_gz/blob/ros2/ros_gz_bridge/README.md) readme.
+
+
+### Testing Gazebo with ROS 2
+
+Based on https://articulatedrobotics.xyz/ready-for-ros-8-gazebo/
+
+Starting ROS 2 with with an UDF (based on xacro): `ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_description:="$( xacro demo_robot.urdf.xacro )" -p use_sim_time:=True`.
+
+Second starting RVIZ 2 to see what happens in ROS 2 and the defined robot: `rviz2`. Set the _Fixed Frame_ to _World_. Add a *TF* and check the _Show Names_. Finally add a *Robot Model* and set the parameter _Description Topic_ to _/robot_description_.
+
+Next start up Gazebo: `ros2 launch gazebo_ros gazebo.launch.py`
+
+Finally add the Robot-Model from the ROS 2 topic /robot_description to the gazebo world: `ros2 run gazebo_ros spawn_entity.py -topic robot_description -entity my_robot`.
+
+##### Simulation Time
+
+The Parameter `use_sim_time:=True` defines that Gazebo is the source clock. See [ROS 2 - Clock and Time :: ROS Time](http://design.ros2.org/articles/clock_and_time.html#ros-time). This Start-Parameter has to be set on all nodes!
+
+It can be checked via `ros2 topic echo /clock`. When running Gazebo, the Simulation can be paused what is then visible in the console.
+
 
 ### Testing EEROS with ROS 2
 

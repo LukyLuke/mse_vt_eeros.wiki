@@ -52,6 +52,14 @@ It can be checked via `ros2 topic echo /clock`. When running Gazebo, the Simulat
 
 ## EEROS with ROS 2
 
+All the examples are built in `install-x86`. To run an example, change into the install directory and use `lib` as a library path:
+```
+$ cd install_x86
+$ LD_LIBRARY_PATH="./lib/:$LD_LIBRARY_PATH" examples/...
+```
+
+### Example: HelloWorld
+
 There is a `helloworld` [example given in EEROS](https://wiki.eeros.org/getting_started/write_app/use_on_host) which should be tried after the installation. This is not working as expected due to two problems:
 
 1. EEROS is not in the include- nor in the library path
@@ -60,4 +68,48 @@ There is a `helloworld` [example given in EEROS](https://wiki.eeros.org/getting_
 2. The Library libucl is needed but nowhere mentioned
   * First install libucl: `sudo apt install libucl1 libucl-dev`
   * Link libucl: `target_link_libraries(helloworld PROVATE eeros ucl)`
+
+After these changes, the hello world project should compile and be runnable:
+```
+$ mkdir ../build-x86/hello
+$ cd ../build-x86/hello
+$ cmake -DCMAKE_INSTALL_PREFIX=../../install-x86 ../../hello
+$ make
+$ ./helloworld
+....  I:  Hello, EEROS
+```
+
+### Example: rosTest1
+
+This Example can be used to check the connection between ROS and EEROS.
+
+```
+$ cd install_x86
+$ LD_LIBRARY_PATH="./lib/:$LD_LIBRARY_PATH" examples/ros/rosTest1
+```
+
+In a second shell, use the following command to list all ROS nodes:
+```
+$ ros2 node list
+/rosExample
+```
+
+With the following command the topics can be listen:
+```
+/parameter_events
+/rosNodeTalker/val
+/rosNodeTalker/vector
+/rosout
+/test/safetyLevel
+/test/val
+/test/vector
+```
+
+The three topics under `/test/...` are the relevant ones which may be visualized:
+
+```
+$ 
+```
+
+
 

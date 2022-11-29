@@ -35,9 +35,10 @@ First [installing ROS 2](https://docs.ros.org/en/humble/Installation/Ubuntu-Inst
 1. Follow the installation [ROS2-Installation wiki](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
 2. Additionally install Joint-State Publisher GUI: `sudo apt install ros-humble-joint-state-publisher-gui`
 3. Additionally install Gazebo: `sudo apt install ros-humble-gazebo-ros-pkgs`
-4. Additionally install colcon: `sudo apt install python3-colcon-common-extensions`
+4. Additionally install colcon build tool: `sudo apt install python3-colcon-common-extensions`
+5. Additionally install Plotjuggler for visualization: `$ sudo apt install ros-humble-plotjuggler-ros`
 
-**All in all command:** `sudo apt install ros-humble-desktop-full ros-humble-joint-state-publisher-gui ros-humble-gazebo-ros-pkgs python3-colcon-common-extensions`
+**All in all command:** `sudo apt install ros-humble-desktop-full ros-humble-joint-state-publisher-gui ros-humble-gazebo-ros-pkgs python3-colcon-common-extensions ros-humble-plotjuggler-ros`
 
 
 ### EEROS with ROS 2

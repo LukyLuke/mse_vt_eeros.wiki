@@ -30,15 +30,17 @@ Therefore EEROS should be used with ROS 2.
 
 #### Install ROS 2 Humble
 
-* Follow the installation [ROS2-Installation wiki](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
-* Additionally install Joint-State Publisher GUI: `sudo apt install ros-humble-joint-state-publisher-gui`
-* Additionally install Gazebo: `sudo apt install ros-humble-gazebo-ros-pkgs`
-* Additionally install colcon: `sudo apt install python3-colcon-common-extensions`
+First [installing ROS 2](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) based on the main installation guide. Instead of the package `ros-humble-desktop` the package `ros-humble-desktop-full` is used which is the most complete meta-package. It [includes](https://ros.org/reps/rep-2001.html#desktop-full) the desktop package and the simulation which contains rviz2 and other tools.
+
+1. Follow the installation [ROS2-Installation wiki](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
+2. Additionally install Joint-State Publisher GUI: `sudo apt install ros-humble-joint-state-publisher-gui`
+3. Additionally install Gazebo: `sudo apt install ros-humble-gazebo-ros-pkgs`
+4. Additionally install colcon: `sudo apt install python3-colcon-common-extensions`
+
+**All in all command:** `sudo apt install ros-humble-desktop-full ros-humble-joint-state-publisher-gui ros-humble-gazebo-ros-pkgs python3-colcon-common-extensions`
 
 
-#### EEROS with ROS 2
-
-First [installing ROS 2](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) based on the main installation guide. instead of the package `ros-humble-desktop` the package `ros-humble-desktop-full` is used which is the most complete meta-package. It [includes](https://ros.org/reps/rep-2001.html#desktop-full) the desktop package and the simulation which contains gazebo.
+### EEROS with ROS 2
 
 To install EEROS, follow the [Installation Steps](https://wiki.eeros.org/getting_started/compile_eeros_host) to compile EEROS on the host. The following config.sh.in options should be used:
 
@@ -52,7 +54,11 @@ ros_setup_script=/opt/ros/humble/setup.bash
 
 After the repositories should be cloned with the command `./clone.sh` and built by running `./make.sh`.
 
-This gives the following error:
+#### Changes needed in EEROS for ROS 2
+
+_There is already a fixed version of EEROS in the repositories `eeros_framework` and `ros-eeros` on the branches `ros2`._
+
+Staring the process, gives the following error:
 ```
 ros2$ ./make.sh
 ...
@@ -204,7 +210,7 @@ sensor_msgs::LaserScan -> sensor_msgs::msg::LaserScan
 ```
 After this, the imports seems to be fixed but the types have changed which breaks the implementation harshly.
 
-
+###
 
 
 

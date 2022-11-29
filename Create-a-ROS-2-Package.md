@@ -198,7 +198,7 @@ $ nano descriptions/demo_robot.urdf.xacro
             <geometry>
                 <cylinder length="${arm_length}" radius="${arm_radius}" />
             </geometry>
-            <material name="orange" />
+            <material name="green" />
         </visual>
         <collision>
             <origin xyz="${arm_length/2} 0 0" rpy="0 ${pi/2} 0"/>

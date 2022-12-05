@@ -91,11 +91,12 @@ $ LD_LIBRARY_PATH="./lib/:$LD_LIBRARY_PATH" examples/ros/rosTest1
 In a second shell, use the following command to list all ROS nodes:
 ```
 $ ros2 node list
-/rosExample
+/eerosNode
 ```
 
 With the following command the topics can be listen:
 ```
+$ ros2 topic list
 /parameter_events
 /rosNodeTalker/val
 /rosNodeTalker/vector
@@ -108,7 +109,8 @@ With the following command the topics can be listen:
 The three topics under `/test/...` are the relevant ones which may be visualized:
 
 ```
-$ 
+$ ros2 topic echo /test/val
+$ ros2 topic echo /test/vector
 ```
 
 
